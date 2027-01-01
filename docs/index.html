@@ -525,18 +525,32 @@
 
     .step {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 14px;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .step-text {
+      flex: 1;
+      min-width: 0;
+      color: var(--text);
+    }
+
+    .step-text strong {
+      font-family: 'Cairo', sans-serif;
+      color: var(--accent);
+      font-weight: 800;
     }
 
     .step-num {
       width: 28px;
       height: 28px;
+      margin-top: 2px;
       flex-shrink: 0;
       border-radius: 50%;
       background: var(--accent-bg);
@@ -780,10 +794,22 @@
       <h2>طريقة التفعيل في 4 خطوات</h2>
     </div>
     <section class="steps-card">
-      <div class="step"><span class="step-num">1</span> نزّل ملف الـ APK المناسب لموبايلك وثبّته.</div>
-      <div class="step"><span class="step-num">2</span> افتح تطبيق <strong>شفر</strong> وادخل على تاب <strong>الكيبورد</strong>.</div>
-      <div class="step"><span class="step-num">3</span> اضغط <strong>تفعيل الآن</strong> ← فعّل <strong>كيبورد شفر</strong> ← <strong>اختيار الكيبورد</strong>.</div>
-      <div class="step"><span class="step-num">4</span> افتح واتساب واكتب في وضع <strong>شفرة</strong> أو اضغط <strong>تحويل تلقائي</strong> لفك أي رسالة منسوخة.</div>
+      <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text">نزّل ملف الـ APK المناسب لموبايلك وثبّته.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text">افتح تطبيق <strong>شفر</strong> وادخل على تاب <strong>الكيبورد</strong>.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text">اضغط <strong>تفعيل الآن</strong> ← فعّل <strong>كيبورد شفر</strong> ← <strong>اختيار الكيبورد</strong>.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <div class="step-text">افتح واتساب واكتب في وضع <strong>شفرة</strong> أو اضغط <strong>تحويل تلقائي</strong> لفك أي رسالة منسوخة.</div>
+      </div>
     </section>
 
     <footer>
