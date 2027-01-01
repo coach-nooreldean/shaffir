@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111418" />
   <title>شفر v1.0 — كيبورد لغة شفر | تطوير Nooreldean</title>
   <meta name="description" content="حمّل تطبيق وكيبورد شفر (Shaffir v1.0) للأندرويد — كتابة وفك تشفير لغة شفر مباشرة جوه واتساب بنفس شكل كيبورد جوجل." />
   <link rel="icon" type="image/png" href="icon.png" />
@@ -11,136 +12,177 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #111418;
-      --surface: #1b1f26;
-      --surface-2: #232832;
-      --border: #2e3440;
+      --bg: #0f1216;
+      --surface: #171b22;
+      --surface-2: #202630;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(138, 180, 248, 0.42);
       --accent: #8ab4f8;
-      --accent-bg: #243a57;
-      --text: #eceff4;
-      --muted: #9aa3ae;
-      --success: #81c995;
+      --accent-dark: #10233d;
+      --accent-bg: rgba(138, 180, 248, 0.14);
+      --text: #eef1f5;
+      --muted: #98a2b3;
       --gold: #f4d03f;
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: 'Tajawal', sans-serif;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 80% 0%, rgba(138, 180, 248, 0.12), transparent 36%),
-        radial-gradient(circle at 15% 20%, rgba(36, 58, 87, 0.25), transparent 40%),
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(138, 180, 248, 0.18), transparent 70%),
         var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      overflow-x: hidden;
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 920px;
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 18, 22, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .app-icon {
-      width: 104px;
-      height: 104px;
-      border-radius: 26px;
-      border: 1px solid rgba(138, 180, 248, 0.35);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-      margin-bottom: 18px;
-    }
-
-    .badge {
-      display: inline-flex;
+      padding: 10px 16px;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      border: 1px solid rgba(138, 180, 248, 0.3);
-      border-radius: 999px;
-      padding: 5px 14px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .brand-name {
       font-family: 'Cairo', sans-serif;
-      font-size: 13px;
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .brand-ver {
+      font-size: 11px;
+      color: var(--accent);
       font-weight: 700;
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 10px 0 28px;
+    }
+
+    .hero-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
       margin-bottom: 14px;
     }
 
-    h1 {
-      font-family: 'Cairo', sans-serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 900;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      max-width: 640px;
-      margin: 0 auto;
-      font-size: 18px;
-      color: var(--muted);
-    }
-
-    .author-line {
-      margin-top: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-bg);
       color: var(--accent);
-    }
-
-    .downloads {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin: 34px 0 42px;
-    }
-
-    .dl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .dl-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(138, 180, 248, 0.55);
-    }
-
-    .dl-card.featured {
-      background: linear-gradient(180deg, rgba(36, 58, 87, 0.55), var(--surface));
-      border-color: rgba(138, 180, 248, 0.5);
-    }
-
-    .dl-tag {
+      border: 1px solid rgba(138, 180, 248, 0.28);
       font-family: 'Cairo', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
 
-    .dl-title {
+    .hero h1 {
       font-family: 'Cairo', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 6px;
+      font-size: clamp(1.85rem, 6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
     }
 
-    .dl-desc {
-      font-size: 14px;
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: clamp(0.96rem, 2.8vw, 1.08rem);
       color: var(--muted);
-      margin-bottom: 18px;
+    }
+
+    .author-chip {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    .author-chip span {
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+      margin: 22px auto 0;
     }
 
     .btn {
@@ -148,62 +190,322 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
       text-decoration: none;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
       font-size: 15px;
-      padding: 12px 16px;
-      border-radius: 13px;
-      transition: filter 0.16s ease;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+      border: none;
     }
 
-    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { filter: brightness(1.06); }
 
     .btn-primary {
       background: var(--accent);
-      color: #0e1d33;
+      color: var(--accent-dark);
+      box-shadow: 0 8px 24px rgba(138, 180, 248, 0.25);
     }
 
-    .btn-secondary {
-      background: var(--surface-2);
+    .btn-ghost {
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .section {
+    /* Interactive Mini Keyboard Preview */
+    .preview-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 18px;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin: 20px 0 32px;
     }
 
-    .section h2 {
+    .preview-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .preview-title {
       font-family: 'Cairo', sans-serif;
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 800;
-      margin-bottom: 14px;
     }
 
-    .features {
+    .theme-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-bg);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .kb-shell {
+      direction: ltr;
+      background: var(--kb-bg, #1f2227);
+      border-radius: 16px;
+      padding: 8px 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.2s ease;
+    }
+
+    .kb-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 8px;
+      gap: 6px;
+    }
+
+    .kb-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .kb-pill {
+      font-family: 'Cairo', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--kb-muted, #9aa0a6);
+    }
+
+    .kb-pill.active {
+      background: var(--kb-accent-bg, #283a52);
+      color: var(--kb-accent, #8ab4f8);
+    }
+
+    .kb-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .kb-row:last-child { margin-bottom: 0; }
+    .kb-row-11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+    .kb-row-12 { grid-template-columns: repeat(10, minmax(0, 1fr)) 1.5fr; }
+    .kb-row-bottom { grid-template-columns: 1.4fr 0.95fr 0.95fr 3.6fr 0.9fr 1.45fr; }
+
+    .k {
+      position: relative;
+      height: clamp(32px, 8.2vw, 44px);
+      background: var(--kb-key, #383d44);
+      border: 1px solid var(--kb-stroke, transparent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--kb-text, #e8eaed);
+      font-size: clamp(12px, 3.3vw, 17px);
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .k small {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: clamp(6px, 1.7vw, 8px);
+      font-weight: 800;
+      color: var(--kb-accent, #8ab4f8);
+      line-height: 1;
+    }
+
+    .k-fn {
+      background: var(--kb-fn, #2b2f36);
+      font-size: clamp(10px, 2.7vw, 12px);
+      font-weight: 700;
+    }
+
+    .k-space {
+      color: var(--kb-accent, #8ab4f8);
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(10px, 2.7vw, 12px);
+      font-weight: 700;
+    }
+
+    .k-enter {
+      background: var(--kb-enter, #324861);
+      color: var(--kb-enter-fg, #e8eaed);
+      border-radius: 999px;
+      border: none;
+    }
+
+    /* Themes for mini preview */
+    .kb-shell[data-theme="amoled"] {
+      --kb-bg: #000000; --kb-key: #181a1f; --kb-stroke: #262b34; --kb-fn: #111317;
+      --kb-enter: #254266; --kb-enter-fg: #e8eaed; --kb-accent: #8ab4f8; --kb-accent-bg: #1b2c42;
+      --kb-text: #f1f3f4; --kb-muted: #80868b;
+    }
+    .kb-shell[data-theme="light"] {
+      --kb-bg: #eceff1; --kb-key: #ffffff; --kb-stroke: #d5dce4; --kb-fn: #cfd8e3;
+      --kb-enter: #1a73e8; --kb-enter-fg: #ffffff; --kb-accent: #1a73e8; --kb-accent-bg: #d2e3fc;
+      --kb-text: #202124; --kb-muted: #5f6368;
+    }
+    .kb-shell[data-theme="gold"] {
+      --kb-bg: #0b0b0d; --kb-key: #16161a; --kb-stroke: #c9a227; --kb-fn: #121216;
+      --kb-enter: #d4af37; --kb-enter-fg: #0b0b0d; --kb-accent: #f4d03f; --kb-accent-bg: #2d250e;
+      --kb-text: #f8f9fa; --kb-muted: #c9b06b;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 28px 0 14px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.2rem, 3.8vw, 1.45rem);
+      font-weight: 800;
+    }
+
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Downloads Grid */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 12px;
     }
 
-    .feat {
-      background: var(--bg);
+    .dl-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dl-card.featured {
+      background: linear-gradient(160deg, rgba(138, 180, 248, 0.12), var(--surface) 60%);
+      border-color: var(--border-strong);
+    }
+
+    .dl-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dl-badge {
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .dl-card.featured .dl-badge {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .arch {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(138, 180, 248, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .dl-card h3 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .dl-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .feat-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
     }
 
     .feat strong {
       display: block;
       font-family: 'Cairo', sans-serif;
-      color: var(--accent);
-      margin-bottom: 4px;
       font-size: 15px;
+      margin-bottom: 2px;
     }
 
     .feat span {
@@ -211,21 +513,25 @@
       color: var(--muted);
     }
 
-    .steps {
-      list-style: none;
+    /* Install Steps */
+    .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
       display: grid;
       gap: 10px;
     }
 
-    .steps li {
+    .step {
       display: flex;
       align-items: center;
       gap: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 14px;
     }
 
     .step-num {
@@ -243,37 +549,13 @@
       font-size: 13px;
     }
 
-    .themes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .theme-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 13.5px;
-      margin-top: 34px;
+      font-size: 13px;
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     footer a {
@@ -282,112 +564,244 @@
       font-weight: 700;
     }
 
-    code {
-      direction: ltr;
-      unicode-bidi: isolate;
-      background: var(--surface-2);
-      color: var(--accent);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 13px;
+    /* Desktop / Tablet Enhancements */
+    @media (min-width: 640px) {
+      .container { padding: 36px 24px 68px; }
+      .hero-actions { flex-direction: row; max-width: 460px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .preview-card { padding: 20px; }
+    }
+
+    @media (min-width: 820px) {
+      .downloads-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .dl-card { justify-content: space-between; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <img src="icon.png" alt="أيقونة تطبيق شفر" class="app-icon" />
-      <div>
-        <span class="badge">النسخة الرسمية v1.0 · أندرويد</span>
-      </div>
-      <h1>تطبيق وكيبورد شفر</h1>
-      <p class="subtitle">
-        كيبورد بنفس شكل كيبورد جوجل بتشتغل جوه واتساب وأي تطبيق — اكتب عربي عادي، English، أو <strong>لغة شفر</strong> وفك أي رسالة منسوخة بضغطة واحدة.
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="icon.png" alt="شفر" />
+        <div>
+          <div class="brand-name">شفر</div>
+          <div class="brand-ver">v1.0 · Nooreldean</div>
+        </div>
+      </a>
+      <a class="nav-cta" href="#downloads">تحميل APK</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <img src="icon.png" alt="أيقونة تطبيق شفر" class="hero-icon" />
+      <div><span class="pill">النسخة الرسمية v1.0 · أندرويد</span></div>
+      <h1>كيبورد لغة شفر</h1>
+      <p>
+        نفس شكل كيبورد جوجل جوه واتساب وأي تطبيق — اكتب <strong>شفرة</strong> أو عربي أو English وفك أي رسالة منسوخة بضغطة واحدة.
       </p>
-      <div class="author-line">تطوير وتصميم: Nooreldean</div>
+      <div class="author-chip">تطوير: <span>Nooreldean</span></div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/coach-nooreldean/shaffir/releases/download/v1.0/shaffir-v1.0-modern-arm64-v8a.apk">
+          تحميل للموبايلات الحديثة
+        </a>
+        <a class="btn btn-ghost" href="#downloads">كل النسخ</a>
+      </div>
     </header>
 
-    <section class="downloads" aria-label="تحميل النسخ">
-      <div class="dl-card featured">
+    <!-- Interactive Keyboard Preview -->
+    <section class="preview-card" aria-label="معاينة الكيبورد">
+      <div class="preview-header">
+        <div class="preview-title">معاينة حية (جرّب الثيمات)</div>
+        <div class="theme-switcher">
+          <button class="theme-btn active" type="button" data-theme="dark">
+            <span class="theme-dot" style="background:#1f2227;border:2px solid #8ab4f8;"></span> داكن
+          </button>
+          <button class="theme-btn" type="button" data-theme="amoled">
+            <span class="theme-dot" style="background:#000;border:2px solid #8ab4f8;"></span> AMOLED
+          </button>
+          <button class="theme-btn" type="button" data-theme="light">
+            <span class="theme-dot" style="background:#eceff1;border:2px solid #1a73e8;"></span> فاتح
+          </button>
+          <button class="theme-btn" type="button" data-theme="gold">
+            <span class="theme-dot" style="background:#0b0b0d;border:2px solid #f4d03f;"></span> ذهبي
+          </button>
+        </div>
+      </div>
+
+      <div class="kb-shell" id="kbPreview" data-theme="dark">
+        <div class="kb-toolbar">
+          <div class="kb-pills">
+            <span class="kb-pill active">شفرة</span>
+            <span class="kb-pill">عربي</span>
+            <span class="kb-pill">EN</span>
+          </div>
+          <span class="kb-pill active">⇄ تحويل تلقائي</span>
+        </div>
+
+        <div class="kb-row kb-row-11">
+          <div class="k"><small>Q</small>ض</div>
+          <div class="k"><small>W</small>ص</div>
+          <div class="k"><small>E</small>ث</div>
+          <div class="k"><small>R</small>ق</div>
+          <div class="k"><small>T</small>ف</div>
+          <div class="k"><small>Y</small>غ</div>
+          <div class="k"><small>U</small>ع</div>
+          <div class="k"><small>I</small>ه</div>
+          <div class="k"><small>O</small>خ</div>
+          <div class="k"><small>P</small>ح</div>
+          <div class="k"><small>[</small>ج</div>
+        </div>
+        <div class="kb-row kb-row-11">
+          <div class="k"><small>A</small>ش</div>
+          <div class="k"><small>S</small>س</div>
+          <div class="k"><small>D</small>ي</div>
+          <div class="k"><small>F</small>ب</div>
+          <div class="k"><small>G</small>ل</div>
+          <div class="k"><small>H</small>ا</div>
+          <div class="k"><small>J</small>ت</div>
+          <div class="k"><small>K</small>ن</div>
+          <div class="k"><small>L</small>م</div>
+          <div class="k"><small>;</small>ك</div>
+          <div class="k"><small>'</small>ط</div>
+        </div>
+        <div class="kb-row kb-row-12">
+          <div class="k"><small>`</small>ذ</div>
+          <div class="k"><small>Z</small>ء</div>
+          <div class="k"><small>X</small>ؤ</div>
+          <div class="k"><small>C</small>ر</div>
+          <div class="k"><small>V</small>ى</div>
+          <div class="k"><small>B</small>ة</div>
+          <div class="k"><small>N</small>و</div>
+          <div class="k"><small>M</small>ز</div>
+          <div class="k"><small>/</small>ظ</div>
+          <div class="k"><small>]</small>د</div>
+          <div class="k k-fn">⌫</div>
+        </div>
+        <div class="kb-row kb-row-bottom">
+          <div class="k k-fn">؟٣٢١</div>
+          <div class="k k-fn">☺</div>
+          <div class="k k-fn">🌐</div>
+          <div class="k k-space">شفرة</div>
+          <div class="k k-fn">،</div>
+          <div class="k k-enter">↵</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <div class="sec-head" id="downloads">
+      <h2>اختار النسخة المناسبة لموبايلك</h2>
+      <span class="sec-sub">إصدار v1.0</span>
+    </div>
+
+    <section class="downloads-grid">
+      <article class="dl-card featured">
         <div>
-          <div class="dl-tag">موصى بها · الأسرع والأخف</div>
-          <div class="dl-title">الموبايلات الحديثة</div>
-          <p class="dl-desc">لمعظم أجهزة الأندرويد الحديثة (64-bit) — مثل سامسونج، شاومي، أوبو، ريلمي 2018 وأحدث. (<code>arm64-v8a</code>)</p>
+          <div class="dl-meta">
+            <span class="dl-badge">موصى بها · الأسرع</span>
+            <span class="arch">arm64-v8a</span>
+          </div>
+          <h3>الموبايلات الحديثة</h3>
+          <p>لمعظم موبايلات الأندرويد 2018 وأحدث (سامسونج، شاومي، أوبو، ريلمي). حجم أخف وأداء أسرع.</p>
         </div>
         <a class="btn btn-primary" href="https://github.com/coach-nooreldean/shaffir/releases/download/v1.0/shaffir-v1.0-modern-arm64-v8a.apk">
           تحميل APK للحديثة
         </a>
-      </div>
+      </article>
 
-      <div class="dl-card">
+      <article class="dl-card">
         <div>
-          <div class="dl-tag">أجهزة 32-bit</div>
-          <div class="dl-title">الموبايلات القديمة</div>
-          <p class="dl-desc">مناسبة للموبايلات القديمة أو الاقتصادية اللي بتدعم معمارية <code>armeabi-v7a</code> فقط.</p>
+          <div class="dl-meta">
+            <span class="dl-badge">أجهزة 32-bit</span>
+            <span class="arch">armeabi-v7a</span>
+          </div>
+          <h3>الموبايلات القديمة</h3>
+          <p>مناسبة للأجهزة القديمة أو الاقتصادية اللي مبتدعمش تطبيقات 64-bit.</p>
         </div>
-        <a class="btn btn-secondary" href="https://github.com/coach-nooreldean/shaffir/releases/download/v1.0/shaffir-v1.0-legacy-armeabi-v7a.apk">
+        <a class="btn btn-ghost" href="https://github.com/coach-nooreldean/shaffir/releases/download/v1.0/shaffir-v1.0-legacy-armeabi-v7a.apk">
           تحميل APK للقديمة
         </a>
-      </div>
+      </article>
 
-      <div class="dl-card">
+      <article class="dl-card">
         <div>
-          <div class="dl-tag">تشتغل على الكل</div>
-          <div class="dl-title">النسخة الشاملة</div>
-          <p class="dl-desc">لو مش متأكد من نوع موبايلك، نزّل النسخة الشاملة اللي فيها كل المعماريات مع بعض.</p>
+          <div class="dl-meta">
+            <span class="dl-badge">تشتغل على الكل</span>
+            <span class="arch">Universal</span>
+          </div>
+          <h3>النسخة الشاملة</h3>
+          <p>لو مش متأكد من نوع معالج موبايلك، نزّل النسخة الشاملة اللي فيها كل النسخ مع بعض.</p>
         </div>
-        <a class="btn btn-secondary" href="https://github.com/coach-nooreldean/shaffir/releases/download/v1.0/shaffir-v1.0-universal.apk">
+        <a class="btn btn-ghost" href="https://github.com/coach-nooreldean/shaffir/releases/download/v1.0/shaffir-v1.0-universal.apk">
           تحميل النسخة الشاملة
         </a>
-      </div>
+      </article>
     </section>
 
-    <section class="section">
-      <h2>إيه اللي بيميز شفر v1.0؟</h2>
-      <div class="features">
-        <div class="feat">
-          <strong>تصميم Gboard أصلي 100%</strong>
-          <span>أيقونات Vector حقيقية، صفوف متناسقة، ولوحة إيموجي ورموز وأرقام سريعة.</span>
+    <!-- Features -->
+    <div class="sec-head">
+      <h2>المميزات الرئيسية</h2>
+    </div>
+    <section class="features-grid">
+      <div class="feat">
+        <div class="feat-icon">⌨</div>
+        <div>
+          <strong>شكل Gboard أصلي 100%</strong>
+          <span>أيقونات Vector حقيقية، إيموجي، رموز وأرقام، و3 أوضاع سريعة.</span>
         </div>
-        <div class="feat">
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⇄</div>
+        <div>
           <strong>تحويل تلقائي ذكي</strong>
-          <span>زرار واحد فوق الكيبورد بيفهم لوحده النص عربي فيشفّره ولا شفرة فيفكّه.</span>
-        </div>
-        <div class="feat">
-          <strong>تخصيص ومعاينة حية</strong>
-          <span>تحكم في ارتفاع الكيبورد، الاهتزاز، الصوت، وإظهار تلميح الحرف المشفّر فوق الزراير.</span>
-        </div>
-        <div class="feat">
-          <strong>خصوصية 100% أوفلاين</strong>
-          <span>الكيبورد مبتطلبش إنترنت ومبتجمعش أو تبعت أي كلمة بتكتبها لأي مكان.</span>
+          <span>زرار واحد فوق الكيبورد بيشفّر العربي أو يفك الشفرة تلقائي من غير ما تخرج من واتساب.</span>
         </div>
       </div>
-
-      <div class="themes" aria-label="الثيمات المتاحة">
-        <span class="theme-pill"><span class="dot" style="background:#1f2227;border:2px solid #8ab4f8;"></span> Gboard داكن</span>
-        <span class="theme-pill"><span class="dot" style="background:#000000;border:2px solid #8ab4f8;"></span> AMOLED أسود</span>
-        <span class="theme-pill"><span class="dot" style="background:#eceff1;border:2px solid #1a73e8;"></span> Gboard فاتح</span>
-        <span class="theme-pill"><span class="dot" style="background:#0b0b0d;border:2px solid #f4d03f;"></span> أسود × ذهبي</span>
+      <div class="feat">
+        <div class="feat-icon">🎨</div>
+        <div>
+          <strong>4 ثيمات وتحكم كامل</strong>
+          <span>تحكم في الارتفاع، الاهتزاز، الصوت، وإظهار تلميح الحرف المشفّر فوق الزراير.</span>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔒</div>
+        <div>
+          <strong>أوفلاين 100%</strong>
+          <span>مبتطلبش إنترنت ومبتجمعش أو تبعت أي كلمة بتكتبها لأي مكان.</span>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>طريقة التثبيت والتشغيل</h2>
-      <ol class="steps">
-        <li><span class="step-num">1</span> حمّل ملف الـ APK المناسب لموبايلك من فوق وثبّته.</li>
-        <li><span class="step-num">2</span> افتح تطبيق <strong>شفر</strong> وادخل على تاب <strong>الكيبورد</strong>.</li>
-        <li><span class="step-num">3</span> اضغط <strong>تفعيل الآن</strong> وفعّل <strong>كيبورد شفر</strong>، وبعدها اضغط <strong>اختيار الكيبورد</strong>.</li>
-        <li><span class="step-num">4</span> افتح واتساب واكتب في وضع <strong>شفرة</strong> أو اضغط <strong>تحويل تلقائي</strong> لفك أي رسالة منسوخة فوراً.</li>
-      </ol>
+    <!-- Install Steps -->
+    <div class="sec-head">
+      <h2>طريقة التفعيل في 4 خطوات</h2>
+    </div>
+    <section class="steps-card">
+      <div class="step"><span class="step-num">1</span> نزّل ملف الـ APK المناسب لموبايلك وثبّته.</div>
+      <div class="step"><span class="step-num">2</span> افتح تطبيق <strong>شفر</strong> وادخل على تاب <strong>الكيبورد</strong>.</div>
+      <div class="step"><span class="step-num">3</span> اضغط <strong>تفعيل الآن</strong> ← فعّل <strong>كيبورد شفر</strong> ← <strong>اختيار الكيبورد</strong>.</div>
+      <div class="step"><span class="step-num">4</span> افتح واتساب واكتب في وضع <strong>شفرة</strong> أو اضغط <strong>تحويل تلقائي</strong> لفك أي رسالة منسوخة.</div>
     </section>
 
     <footer>
-      <p>
-        <strong>شفر v1.0</strong> — تطوير: <strong>Nooreldean</strong> ·
-        <a href="https://github.com/coach-nooreldean/shaffir">المصدر على GitHub</a> ·
-        <a href="https://github.com/coach-nooreldean/shaffir/releases">كل الإصدارات</a>
-      </p>
+      <strong>شفر v1.0</strong> · تطوير: <strong>Nooreldean</strong><br />
+      <a href="https://github.com/coach-nooreldean/shaffir">GitHub</a> ·
+      <a href="https://github.com/coach-nooreldean/shaffir/releases">الإصدارات</a>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    const kb = document.getElementById('kbPreview');
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        kb.setAttribute('data-theme', btn.dataset.theme);
+      });
+    });
+  </script>
 </body>
 </html>
