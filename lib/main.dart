@@ -598,7 +598,7 @@ class _TranslatorPageState extends State<TranslatorPage>
         ),
         const SizedBox(height: 14),
 
-        // Quick tip
+        // Quick tip + author credit
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
@@ -622,6 +622,18 @@ class _TranslatorPageState extends State<TranslatorPage>
                 ),
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        const Center(
+          child: Text(
+            'شفر v1.0 · تطوير: Nooreldean',
+            style: TextStyle(
+              fontFamily: 'Cairo',
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
       ],
